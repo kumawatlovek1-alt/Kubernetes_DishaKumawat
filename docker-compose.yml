@@ -1,0 +1,34 @@
+services:
+  backend:
+    image: love15/docker-backend:latest
+    build: ./backend
+    container_name: docker_backend
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - docker_network
+
+  frontend:
+    image: love15/docker-frontend:latest
+    build: ./frontend
+    container_name: docker_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - BACKEND_URL=http://backend:5000
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - docker_network
+
+networks:
+  docker_network:
+    driver: bridge
