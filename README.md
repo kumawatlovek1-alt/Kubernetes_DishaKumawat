@@ -1,40 +1,40 @@
-# Kubernetes Assignment – Disha Kumawat
+﻿# Kubernetes Assignment â€“ Disha Kumawat
 
 ## Project Overview
 This project upgrades the existing **Express.js frontend** and **Flask backend** Docker application to run in a local **Kubernetes** cluster using **Minikube** (with the Docker driver).
 
 ### Application Architecture (Verified from Source Code)
-- **`frontend/` (Express.js / Node.js)** – Runs on port `3000` (`server.js`). Serves static assets from `public/` (`GET /`) and forwards form submissions (`POST /submit`) to the backend at `${BACKEND_URL}/submit` (default: `http://backend:5000`).
-- **`backend/` (Flask / Python)** – Runs on port `5000` (`app.py`). Exposes `GET /`, `GET /health` (`{"status": "OK"}`), and `POST /submit`.
-- **Service Communication inside Kubernetes** – Both deployments run inside the `flask-express-app` namespace. The `frontend` pod reaches the Flask API through Kubernetes CoreDNS using the ClusterIP Service name `http://backend:5000`.
+- **`frontend/` (Express.js / Node.js)** â€“ Runs on port `3000` (`server.js`). Serves static assets from `public/` (`GET /`) and forwards form submissions (`POST /submit`) to the backend at `${BACKEND_URL}/submit` (default: `http://backend:5000`).
+- **`backend/` (Flask / Python)** â€“ Runs on port `5000` (`app.py`). Exposes `GET /`, `GET /health` (`{"status": "OK"}`), and `POST /submit`.
+- **Service Communication inside Kubernetes** â€“ Both deployments run inside the `flask-express-app` namespace. The `frontend` pod reaches the Flask API through Kubernetes CoreDNS using the ClusterIP Service name `http://backend:5000`.
 
 ---
 
 ## Project Structure
 ```text
 Kubernetes_DishaKumawat/
-├── backend/
-│   ├── .dockerignore
-│   ├── app.py
-│   ├── Dockerfile
-│   └── requirements.txt
-├── frontend/
-│   ├── .dockerignore
-│   ├── public/
-│   │   ├── index.html
-│   │   └── style.css
-│   ├── Dockerfile
-│   ├── package.json
-│   └── server.js
-├── k8s/
-│   ├── namespace.yaml
-│   ├── backend-deployment.yaml
-│   ├── backend-service.yaml
-│   ├── frontend-deployment.yaml
-│   └── frontend-service.yaml
-├── .gitignore
-├── docker-compose.yml
-└── README.md
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ .dockerignore
+â”‚   â”œâ”€â”€ app.py
+â”‚   â”œâ”€â”€ Dockerfile
+â”‚   â””â”€â”€ requirements.txt
+â”œâ”€â”€ frontend/
+â”‚   â”œâ”€â”€ .dockerignore
+â”‚   â”œâ”€â”€ public/
+â”‚   â”‚   â”œâ”€â”€ index.html
+â”‚   â”‚   â””â”€â”€ style.css
+â”‚   â”œâ”€â”€ Dockerfile
+â”‚   â”œâ”€â”€ package.json
+â”‚   â””â”€â”€ server.js
+â”œâ”€â”€ k8s/
+â”‚   â”œâ”€â”€ namespace.yaml
+â”‚   â”œâ”€â”€ backend-deployment.yaml
+â”‚   â”œâ”€â”€ backend-service.yaml
+â”‚   â”œâ”€â”€ frontend-deployment.yaml
+â”‚   â””â”€â”€ frontend-service.yaml
+â”œâ”€â”€ .gitignore
+â”œâ”€â”€ docker-compose.yml
+â””â”€â”€ README.md
 ```
 
 ---
@@ -142,7 +142,7 @@ Expected response:
 {"status":"OK"}
 ```
 
-#### Test End-to-End Frontend → Backend Communication
+#### Test End-to-End Frontend â†’ Backend Communication
 Submit the form at `http://localhost:3000` (or via `curl`):
 ```bash
 curl -X POST http://localhost:3000/submit \
@@ -201,4 +201,5 @@ The screenshots folder contains deployment evidence:
 
 ## GitHub Repository
 
-Repository link: To be added.
+Repository: https://github.com/kumawatlovek1-alt/Kubernetes_DishaKumawat
+
